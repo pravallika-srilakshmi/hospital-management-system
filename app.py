@@ -189,17 +189,29 @@ def api_login():
     email = data.get('email', '').strip().lower()
     password = data.get('password', '')
 
-    if not email or not password:
-        return jsonify({'error': 'Email and password are required.'}), 400
+    if not email:
+        return jsonify({'error': 'Please enter your staff email.'}), 400
+    if not password:
+        return jsonify({'error': 'Please enter your password.'}), 400
+
+    # Validate email format
+    email_regex = r'^[^\s@]+@[^\s@]+\.[^\s@]+$'
+    if not re.match(email_regex, email):
+        return jsonify({'error': 'Please enter a valid staff email address.'}), 400
 
     conn = get_connection()
     cursor = conn.cursor()
-    cursor.execute("SELECT * FROM users WHERE LOWER(email) = LOWER(?)", (email,))
+    cursor.execute("""
+        SELECT * FROM users 
+        WHERE LOWER(email) = LOWER(?) 
+           OR (LOWER(?) = 'doctor@vmedicare.com' AND LOWER(email) = 'doctor1@vmedicare.com')
+           OR (LOWER(?) = 'doctor1@vmedicare.com' AND LOWER(email) = 'doctor@vmedicare.com')
+    """, (email, email, email))
     row = cursor.fetchone()
-    conn.close()
 
     if not row:
-        return jsonify({'error': 'Account not found with this email.'}), 404
+        conn.close()
+        return jsonify({'error': 'Invalid staff email or password.'}), 401
 
     stored_hash = row['password_hash']
     pwd_valid = False
@@ -209,7 +221,8 @@ def api_login():
         pwd_valid = (stored_hash == password)
 
     if not pwd_valid:
-        return jsonify({'error': 'Invalid credentials.'}), 401
+        conn.close()
+        return jsonify({'error': 'Invalid staff email or password.'}), 401
 
     user_data = dict(row)
     del user_data['password_hash']
@@ -218,6 +231,26 @@ def api_login():
     if 'staff_id' in user_data and user_data['staff_id']:
         user_data['staffId'] = user_data['staff_id']
 
+    # Guard: Patient accounts must use Patient Login
+    if user_data.get('role') == 'patient':
+        conn.close()
+        return jsonify({'error': 'This account is a patient account. Please use the Patient Portal.'}), 403
+
+    # If doctor, enrich with doctor details from doctors table
+    if user_data.get('role') == 'doctor':
+        staff_id = user_data.get('staffId')
+        cursor.execute("SELECT * FROM doctors WHERE doctor_id = ? OR id = ?", (staff_id, user_data.get('id')))
+        doc_row = cursor.fetchone()
+        if doc_row:
+            doc_dict = dict(doc_row)
+            user_data['doctorId'] = doc_dict.get('id')
+            user_data['specialty'] = doc_dict.get('specialty')
+            user_data['experience'] = doc_dict.get('experience')
+            user_data['timing'] = doc_dict.get('timing')
+            user_data['fee'] = doc_dict.get('consultation_fee')
+            user_data['availableDays'] = doc_dict.get('available_days')
+
+    conn.close()
     return jsonify({'message': 'Login successful', 'user': user_data}), 200
 
 # ----------------------------------------------------------------------------
@@ -290,9 +323,9 @@ def handle_appointments():
                 FROM appointments a
                 LEFT JOIN patients p ON a.patient_id = p.patient_id
                 LEFT JOIN doctors d ON a.doctor_id = d.id OR a.doctor_id = d.doctor_id
-                WHERE a.doctor_id = ?
+                WHERE a.doctor_id = ? OR d.doctor_id = ? OR d.id = ?
                 ORDER BY a.appointment_date DESC, a.appointment_time DESC
-            """, (doctor_id,))
+            """, (doctor_id, doctor_id, doctor_id))
         else:
             cursor.execute("""
                 SELECT a.*, p.full_name as patient_name, p.email as patient_email, p.phone as patient_phone, d.name as doctor_name

@@ -25,15 +25,99 @@ const INITIAL_DATA = {
     {
       id: 'USR002',
       name: 'Dr. Sarah Jenkins',
-      email: 'doctor@vmedicare.com',
+      email: 'doctor1@vmedicare.com',
       role: 'doctor',
       staffId: 'DOC20260001',
       department: 'Cardiology',
-      specialty: 'Senior Cardiologist, MD, DM',
+      specialty: 'Senior Interventional Cardiologist, MD, DM',
       experience: '14+ Years',
       phone: '+91 98234 11223',
       availableDays: 'Mon, Wed, Fri',
       fee: 800,
+      password: 'password123'
+    },
+    {
+      id: 'USR002_ALIAS',
+      name: 'Dr. Sarah Jenkins',
+      email: 'doctor@vmedicare.com',
+      role: 'doctor',
+      staffId: 'DOC20260001',
+      department: 'Cardiology',
+      specialty: 'Senior Interventional Cardiologist, MD, DM',
+      experience: '14+ Years',
+      phone: '+91 98234 11223',
+      availableDays: 'Mon, Wed, Fri',
+      fee: 800,
+      password: 'password123'
+    },
+    {
+      id: 'USR007',
+      name: 'Dr. Vikram Malhotra',
+      email: 'doctor2@vmedicare.com',
+      role: 'doctor',
+      staffId: 'DOC20260002',
+      department: 'Neurology',
+      specialty: 'Neurosurgeon & Spine Specialist, MCh',
+      experience: '18+ Years',
+      phone: '+91 98234 22334',
+      availableDays: 'Tue, Thu, Sat',
+      fee: 1000,
+      password: 'password123'
+    },
+    {
+      id: 'USR008',
+      name: 'Dr. Ananya Reddy',
+      email: 'doctor3@vmedicare.com',
+      role: 'doctor',
+      staffId: 'DOC20260003',
+      department: 'Pediatrics',
+      specialty: 'Chief Pediatrician & Neonatologist, MD',
+      experience: '11+ Years',
+      phone: '+91 98234 33445',
+      availableDays: 'Mon, Tue, Thu, Fri',
+      fee: 650,
+      password: 'password123'
+    },
+    {
+      id: 'USR009',
+      name: 'Dr. Rajesh Khanna',
+      email: 'doctor4@vmedicare.com',
+      role: 'doctor',
+      staffId: 'DOC20260004',
+      department: 'Orthopedics',
+      specialty: 'Joint Replacement & Trauma Surgeon, MS',
+      experience: '15+ Years',
+      phone: '+91 98234 44556',
+      availableDays: 'Mon, Wed, Sat',
+      fee: 850,
+      password: 'password123'
+    },
+    {
+      id: 'USR010',
+      name: 'Dr. Sneha Roy',
+      email: 'doctor5@vmedicare.com',
+      role: 'doctor',
+      staffId: 'DOC20260005',
+      department: 'Dermatology',
+      specialty: 'Consultant Dermatologist & Dermatosurgeon, MD',
+      experience: '9+ Years',
+      phone: '+91 98234 55667',
+      availableDays: 'Tue, Thu, Sat',
+      fee: 600,
+      password: 'password123'
+    },
+    {
+      id: 'USR011',
+      name: 'Dr. Devendra Joshi',
+      email: 'doctor6@vmedicare.com',
+      role: 'doctor',
+      staffId: 'DOC20260006',
+      department: 'General Medicine',
+      specialty: 'Senior Physician & Diabetologist, MD',
+      experience: '20+ Years',
+      phone: '+91 98234 66778',
+      availableDays: 'Mon to Sat',
+      fee: 500,
       password: 'password123'
     },
     {
@@ -208,6 +292,7 @@ const INITIAL_DATA = {
       patientId: 'PAT20260002',
       patientName: 'Meera Deshmukh',
       doctorId: 'DOC01',
+      staffId: 'DOC20260001',
       doctorName: 'Dr. Sarah Jenkins',
       department: 'Cardiology',
       date: '2026-09-18',
@@ -216,6 +301,36 @@ const INITIAL_DATA = {
       status: 'Confirmed',
       fee: 800,
       createdAt: '2026-09-12 16:00'
+    },
+    {
+      id: 'APT202604',
+      patientId: 'PAT20260001',
+      patientName: 'Ramesh Patel',
+      doctorId: 'DOC02',
+      staffId: 'DOC20260002',
+      doctorName: 'Dr. Vikram Malhotra',
+      department: 'Neurology',
+      date: '2026-09-19',
+      time: '10:30 AM',
+      reason: 'Chronic migraine and neuro-spine consultation',
+      status: 'Confirmed',
+      fee: 1000,
+      createdAt: '2026-09-14 11:20'
+    },
+    {
+      id: 'APT202605',
+      patientId: 'PAT20260002',
+      patientName: 'Meera Deshmukh',
+      doctorId: 'DOC03',
+      staffId: 'DOC20260003',
+      doctorName: 'Dr. Ananya Reddy',
+      department: 'Pediatrics',
+      date: '2026-09-19',
+      time: '02:30 PM',
+      reason: 'Pediatric checkup and growth milestone review',
+      status: 'Confirmed',
+      fee: 650,
+      createdAt: '2026-09-14 12:45'
     }
   ],
 
@@ -225,6 +340,7 @@ const INITIAL_DATA = {
       patientId: 'PAT20260001',
       patientName: 'Ramesh Patel',
       doctorId: 'DOC01',
+      staffId: 'DOC20260001',
       doctorName: 'Dr. Sarah Jenkins',
       date: '2026-09-10',
       diagnosis: 'Stage 1 Essential Hypertension',
@@ -232,6 +348,34 @@ const INITIAL_DATA = {
       treatmentPlan: 'Low sodium DASH diet, 30 min daily brisk walk, prescribed Telmisartan 40mg.',
       vitals: { bp: '142/90', pulse: '78 bpm', temp: '98.4 F', weight: '74 kg' },
       notes: 'Advised repeat Lipid profile & Serum Creatinine in 3 months.'
+    },
+    {
+      id: 'REC202602',
+      patientId: 'PAT20260001',
+      patientName: 'Ramesh Patel',
+      doctorId: 'DOC02',
+      staffId: 'DOC20260002',
+      doctorName: 'Dr. Vikram Malhotra',
+      date: '2026-09-11',
+      diagnosis: 'Cervical Spondylosis & Tension Headache',
+      symptoms: 'Neck stiffness, occipital pain radiating to right shoulder',
+      treatmentPlan: 'Physical therapy, ergonomic desk adjustment, prescribed muscle relaxants.',
+      vitals: { bp: '130/84', pulse: '72 bpm', temp: '98.2 F', weight: '74 kg' },
+      notes: 'MRI Cervical spine scheduled if pain persists past 2 weeks.'
+    },
+    {
+      id: 'REC202603',
+      patientId: 'PAT20260002',
+      patientName: 'Meera Deshmukh',
+      doctorId: 'DOC03',
+      staffId: 'DOC20260003',
+      doctorName: 'Dr. Ananya Reddy',
+      date: '2026-09-12',
+      diagnosis: 'Allergic Rhinitis & Mild Asthma',
+      symptoms: 'Sneezing fits, nocturnal cough, nasal congestion',
+      treatmentPlan: 'Salbutamol inhaler as needed, Cetirizine syrup, allergen avoidance.',
+      vitals: { bp: '110/70', pulse: '88 bpm', temp: '98.6 F', weight: '24 kg' },
+      notes: 'Growth percentiles: 50th for height, 48th for weight. Follow up in 1 month.'
     }
   ],
 
@@ -241,6 +385,7 @@ const INITIAL_DATA = {
       patientId: 'PAT20260001',
       patientName: 'Ramesh Patel',
       doctorId: 'DOC01',
+      staffId: 'DOC20260001',
       doctorName: 'Dr. Sarah Jenkins',
       date: '2026-09-10',
       diagnosis: 'Hypertension Management',
@@ -248,6 +393,34 @@ const INITIAL_DATA = {
         { medicine: 'Telmisartan 40mg', dosage: '1 Tablet', frequency: 'Once Daily (Morning)', duration: '30 Days', instructions: 'Take after breakfast' },
         { medicine: 'Amlodipine 5mg', dosage: '1 Tablet', frequency: 'Once Daily (Night)', duration: '30 Days', instructions: 'Take before bedtime' },
         { medicine: 'Multivitamin & Zinc', dosage: '1 Capsule', frequency: 'Once Daily', duration: '15 Days', instructions: 'After lunch' }
+      ],
+      dispensed: true
+    },
+    {
+      id: 'RX202602',
+      patientId: 'PAT20260001',
+      patientName: 'Ramesh Patel',
+      doctorId: 'DOC02',
+      staffId: 'DOC20260002',
+      doctorName: 'Dr. Vikram Malhotra',
+      date: '2026-09-11',
+      diagnosis: 'Cervical Pain Management',
+      items: [
+        { medicine: 'Paracetamol 650mg', dosage: '1 Tablet', frequency: 'Twice Daily (SOS)', duration: '5 Days', instructions: 'Take after meals' }
+      ],
+      dispensed: false
+    },
+    {
+      id: 'RX202603',
+      patientId: 'PAT20260002',
+      patientName: 'Meera Deshmukh',
+      doctorId: 'DOC03',
+      staffId: 'DOC20260003',
+      doctorName: 'Dr. Ananya Reddy',
+      date: '2026-09-12',
+      diagnosis: 'Pediatric Allergy Care',
+      items: [
+        { medicine: 'Amoxicillin 500mg', dosage: '1 Capsule', frequency: 'Twice Daily', duration: '7 Days', instructions: 'Take with warm milk' }
       ],
       dispensed: true
     }
@@ -414,16 +587,51 @@ class VMediCareApp {
   }
 
   loadState() {
+    let state = null;
     const saved = localStorage.getItem(this.storageKey);
     if (saved) {
       try {
-        return JSON.parse(saved);
+        state = JSON.parse(saved);
       } catch (e) {
         console.error('Error loading saved state, falling back to initial data', e);
       }
     }
-    this.saveState(INITIAL_DATA);
-    return JSON.parse(JSON.stringify(INITIAL_DATA));
+    if (!state) {
+      state = JSON.parse(JSON.stringify(INITIAL_DATA));
+    } else {
+      // Ensure all seed users exist in state.users
+      INITIAL_DATA.users.forEach(su => {
+        if (!state.users.some(u => u.email.toLowerCase() === su.email.toLowerCase())) {
+          state.users.push(JSON.parse(JSON.stringify(su)));
+        }
+      });
+      // Ensure all seed doctors exist in state.doctors
+      INITIAL_DATA.doctors.forEach(sd => {
+        if (!state.doctors.some(d => d.id === sd.id)) {
+          state.doctors.push(JSON.parse(JSON.stringify(sd)));
+        }
+      });
+      // Ensure seed appointments exist
+      INITIAL_DATA.appointments.forEach(sa => {
+        if (!state.appointments.some(a => a.id === sa.id)) {
+          state.appointments.push(JSON.parse(JSON.stringify(sa)));
+        }
+      });
+      // Ensure seed medical records exist
+      INITIAL_DATA.medicalRecords.forEach(mr => {
+        if (!state.medicalRecords.some(r => r.id === mr.id)) {
+          state.medicalRecords.push(JSON.parse(JSON.stringify(mr)));
+        }
+      });
+      // Ensure seed prescriptions exist
+      INITIAL_DATA.prescriptions.forEach(rx => {
+        if (!state.prescriptions.some(p => p.id === rx.id)) {
+          state.prescriptions.push(JSON.parse(JSON.stringify(rx)));
+        }
+      });
+    }
+    this.saveState(state);
+    return state;
   }
 
   saveState(stateToSave) {
@@ -436,10 +644,72 @@ class VMediCareApp {
     if (session) {
       try {
         const user = JSON.parse(session);
-        this.loginUser(user.email, user.password, false);
+        if (user && user.email && user.role) {
+          this.currentUser = user;
+          this.updateLandingNav();
+        }
       } catch (e) {
         localStorage.removeItem('v_medicare_active_user');
       }
+    }
+  }
+
+  goToHome() {
+    document.getElementById('dashboard-app').classList.remove('active');
+    document.getElementById('landing-view').style.display = 'block';
+    this.updateLandingNav();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  updateLandingNav() {
+    const navActions = document.getElementById('landing-nav-actions');
+    if (!navActions) return;
+
+    if (this.currentUser) {
+      let roleLabel = 'Dashboard';
+      let icon = '📊';
+      if (this.currentUser.role === 'doctor') {
+        roleLabel = 'Doctor Dashboard';
+        icon = '👨‍⚕️';
+      } else if (this.currentUser.role === 'patient') {
+        roleLabel = 'Patient Dashboard';
+        icon = '👤';
+      } else if (this.currentUser.role === 'receptionist') {
+        roleLabel = 'Front Desk';
+        icon = '🏨';
+      } else if (this.currentUser.role === 'pharmacist') {
+        roleLabel = 'Pharmacy';
+        icon = '💊';
+      } else if (this.currentUser.role === 'labtech') {
+        roleLabel = 'Lab Console';
+        icon = '🧪';
+      } else if (this.currentUser.role === 'admin') {
+        roleLabel = 'Admin Console';
+        icon = '🛡️';
+      }
+
+      navActions.innerHTML = `
+        <button class="btn btn-outline" onclick="app.enterDashboard()" style="font-weight:600;" title="Return to your authenticated dashboard">
+          ${icon} ${this.currentUser.name || 'Staff'} (${roleLabel})
+        </button>
+        <button class="btn btn-outline-primary" onclick="app.enterDashboard()">
+          Dashboard
+        </button>
+        <button class="btn btn-ghost" style="color:var(--danger, #dc2626);" onclick="app.logout()">
+          Sign Out
+        </button>
+        <button class="btn btn-primary" onclick="app.openBookingWizard()">
+          Book Appointment
+        </button>
+      `;
+    } else {
+      navActions.innerHTML = `
+        <button class="btn btn-outline" onclick="app.openPatientLoginModal()">Patient Login</button>
+        <button class="btn btn-outline" onclick="app.openRegisterModal()">Register</button>
+        <button class="btn btn-ghost" style="color:var(--text-muted); font-size:0.85rem;"
+          onclick="app.openLoginModal('doctor')">Staff Portal</button>
+        <button class="btn btn-primary" onclick="app.openBookingWizard()">Book Appointment</button>
+      `;
     }
   }
 
@@ -578,12 +848,15 @@ class VMediCareApp {
     this.currentUser = loggedInUser;
     localStorage.setItem('v_medicare_active_user', JSON.stringify({
       email: loggedInUser.email,
-      password: password,
+      name: loggedInUser.name,
       role: 'patient',
-      patientId: loggedInUser.patientId || loggedInUser.patient_id
+      patientId: loggedInUser.patientId || loggedInUser.patient_id,
+      phone: loggedInUser.phone,
+      bloodGroup: loggedInUser.bloodGroup
     }));
 
     this.closeAllModals();
+    this.updateLandingNav();
     this.showToast(`Welcome, ${loggedInUser.name}! You are now logged into the Patient Portal.`, 'success');
     this.enterDashboard();
 
@@ -605,16 +878,80 @@ class VMediCareApp {
   }
 
   // --- STAFF & GENERAL PORTAL LOGIN ---
-  async loginUser(email, password, persist = true) {
-    email = (email || '').trim().toLowerCase();
-    password = password || '';
+  async handleStaffLoginSubmit(form) {
+    const emailInput = document.getElementById('login-email');
+    const passwordInput = document.getElementById('login-password');
+    const email = (emailInput?.value || '').trim();
+    const password = passwordInput?.value || '';
+    const errBox = document.getElementById('staff-login-error');
 
-    if (!email || !password) {
-      this.showToast('Please enter both email and password.', 'warning');
+    const showError = (msg) => {
+      if (errBox) {
+        errBox.style.display = 'flex';
+        errBox.innerText = msg;
+      }
+      this.showToast(msg, 'danger');
+    };
+
+    if (errBox) {
+      errBox.style.display = 'none';
+      errBox.innerText = '';
+    }
+
+    // 1. Email empty validation
+    if (!email) {
+      showError('Please enter your staff email.');
+      if (emailInput) emailInput.focus();
+      return;
+    }
+
+    // 2. Password empty validation
+    if (!password) {
+      showError('Please enter your password.');
+      if (passwordInput) passwordInput.focus();
+      return;
+    }
+
+    // 3. Email format validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showError('Please enter a valid staff email address.');
+      if (emailInput) emailInput.focus();
+      return;
+    }
+
+    // 4. Authenticate
+    await this.loginStaffUser(email, password, showError);
+  }
+
+  async loginStaffUser(email, password, showError = null) {
+    email = (email || '').trim().toLowerCase();
+    const displayError = showError || ((msg) => {
+      const errBox = document.getElementById('staff-login-error');
+      if (errBox) {
+        errBox.style.display = 'flex';
+        errBox.innerText = msg;
+      }
+      this.showToast(msg, 'danger');
+    });
+
+    if (!email) {
+      displayError('Please enter your staff email.');
+      return false;
+    }
+    if (!password) {
+      displayError('Please enter your password.');
+      return false;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      displayError('Please enter a valid staff email address.');
       return false;
     }
 
     let user = null;
+    let apiError = '';
+
     try {
       const response = await fetch(`${this.apiBase}/api/auth/login`, {
         method: 'POST',
@@ -624,41 +961,80 @@ class VMediCareApp {
       const data = await response.json();
       if (response.ok && data.user) {
         user = data.user;
+      } else {
+        apiError = data.error || 'Invalid staff email or password.';
       }
     } catch (e) {
-      // offline fallback
-      user = this.state.users.find(u => u.email.toLowerCase() === email && u.password === password);
+      // Offline fallback: verify against local state users
+      const match = this.state.users.find(u =>
+        u.email.toLowerCase() === email ||
+        (email === 'doctor@vmedicare.com' && u.email.toLowerCase() === 'doctor1@vmedicare.com') ||
+        (email === 'doctor1@vmedicare.com' && u.email.toLowerCase() === 'doctor@vmedicare.com')
+      );
+      if (!match) {
+        apiError = 'Invalid staff email or password.';
+      } else if (match.password !== password) {
+        apiError = 'Invalid staff email or password.';
+      } else if (match.role === 'patient') {
+        apiError = 'This account is a patient account. Please use the Patient Portal Login.';
+      } else {
+        user = match;
+      }
     }
 
     if (!user) {
-      const exists = this.state.users.find(u => u.email.toLowerCase() === email);
-      if (!exists) {
-        this.showToast('Account not found with this email address.', 'danger');
-      } else {
-        this.showToast('Incorrect password. Please try again.', 'danger');
-      }
+      displayError(apiError || 'Invalid staff email or password.');
       return false;
     }
 
-    this.currentUser = user;
-    if (persist) {
-      localStorage.setItem('v_medicare_active_user', JSON.stringify({ email: user.email, password: password, role: user.role }));
+    if (user.role === 'patient') {
+      displayError('This account is a patient account. Please use the Patient Portal Login.');
+      return false;
     }
 
+    // Authentication succeeded
+    this.currentUser = user;
+    localStorage.setItem('v_medicare_active_user', JSON.stringify({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      staffId: user.staffId || user.staff_id,
+      department: user.department,
+      specialty: user.specialty,
+      experience: user.experience,
+      timing: user.timing,
+      fee: user.fee
+    }));
+
     this.closeAllModals();
+    this.updateLandingNav();
     this.showToast(`Welcome back, ${user.name}! Accessing ${user.role.toUpperCase()} console.`, 'success');
     this.enterDashboard();
     return true;
   }
 
+  async loginUser(email, password, persist = true) {
+    return this.loginStaffUser(email, password);
+  }
+
   logout() {
+    const wasStaff = this.currentUser && this.currentUser.role !== 'patient';
     this.currentUser = null;
     this.pendingBookingDoctorId = null;
     localStorage.removeItem('v_medicare_active_user');
     document.getElementById('dashboard-app').classList.remove('active');
     document.getElementById('landing-view').style.display = 'block';
+    this.updateLandingNav();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     this.showToast('Logged out successfully.', 'info');
+
+    // Redirect to appropriate login modal
+    if (wasStaff) {
+      this.openLoginModal('doctor');
+    } else {
+      this.openPatientLoginModal();
+    }
   }
 
   // --- SEPARATE PATIENT REGISTRATION ---
@@ -1434,14 +1810,18 @@ class VMediCareApp {
   }
 
   enterDashboard() {
+    if (!this.currentUser) {
+      this.openLoginModal('doctor');
+      return;
+    }
     document.getElementById('landing-view').style.display = 'none';
     const dashApp = document.getElementById('dashboard-app');
     dashApp.classList.add('active');
 
     // Setup User Details on Sidebar
-    document.getElementById('dash-user-name').innerText = this.currentUser.name;
+    document.getElementById('dash-user-name').innerText = this.currentUser.name || 'User';
     document.getElementById('dash-user-role').innerText = this.currentUser.role.toUpperCase() + (this.currentUser.patientId ? ` (${this.currentUser.patientId})` : (this.currentUser.staffId ? ` (${this.currentUser.staffId})` : ''));
-    document.getElementById('dash-user-avatar').innerText = this.currentUser.name.charAt(0);
+    document.getElementById('dash-user-avatar').innerText = this.currentUser.name ? this.currentUser.name.charAt(0) : 'U';
 
     // Update Notifications Badge
     this.updateNotificationCount();
@@ -2225,14 +2605,30 @@ class VMediCareApp {
 
   // --- DOCTOR DASHBOARD COMPONENTS ---
   renderDoctorOverview(container) {
-    const docApts = this.state.appointments.filter(a => a.doctorName.includes(this.currentUser.name) || a.doctorId === 'DOC01');
+    const isDoctorAppointment = (a) => {
+      if (!this.currentUser) return false;
+      const cId = (this.currentUser.id || '').toUpperCase();
+      const sId = (this.currentUser.staffId || '').toUpperCase();
+      const dId = (this.currentUser.doctorId || '').toUpperCase();
+      const aDocId = (a.doctorId || '').toUpperCase();
+      const aStaffId = (a.staffId || '').toUpperCase();
+      const cName = (this.currentUser.name || '').toLowerCase();
+      const aName = (a.doctorName || '').toLowerCase();
+
+      if (aDocId && (aDocId === cId || aDocId === sId || aDocId === dId)) return true;
+      if (aStaffId && (aStaffId === sId || aStaffId === cId)) return true;
+      if (cName && aName && aName.includes(cName)) return true;
+      return false;
+    };
+
+    const docApts = this.state.appointments.filter(isDoctorAppointment);
     const today = new Date().toISOString().split('T')[0];
     const todayApts = docApts.filter(a => a.date === today);
 
     container.innerHTML = `
       <div style="margin-bottom:24px;">
         <h3>Doctor Clinical Portal — ${this.currentUser.name}</h3>
-        <p style="color:var(--text-muted)">Specialty: <b>${this.currentUser.specialty || 'Senior Consultant'}</b> | Department: <b>${this.currentUser.department}</b></p>
+        <p style="color:var(--text-muted)">Specialty: <b>${this.currentUser.specialty || 'Senior Consultant'}</b> | Department: <b>${this.currentUser.department || 'Clinical Medicine'}</b></p>
       </div>
 
       <div class="kpi-grid">
@@ -2284,7 +2680,9 @@ class VMediCareApp {
               </tr>
             </thead>
             <tbody>
-              ${docApts.map(a => `
+              ${docApts.length === 0 ? `
+                <tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">No consultations scheduled for your desk.</td></tr>
+              ` : docApts.map(a => `
                 <tr>
                   <td><b>${a.patientName}</b></td>
                   <td><span class="badge badge-primary">${a.patientId}</span></td>
@@ -2309,6 +2707,19 @@ class VMediCareApp {
   }
 
   renderDoctorPatients(container) {
+    const isDoctorRecord = (r) => {
+      if (!this.currentUser) return true;
+      const cId = (this.currentUser.id || '').toUpperCase();
+      const sId = (this.currentUser.staffId || '').toUpperCase();
+      const rDocId = (r.doctorId || '').toUpperCase();
+      const rStaffId = (r.staffId || '').toUpperCase();
+      const cName = (this.currentUser.name || '').toLowerCase();
+      const rName = (r.doctorName || '').toLowerCase();
+      return (rDocId && (rDocId === cId || rDocId === sId)) || (rStaffId && (rStaffId === sId || rStaffId === cId)) || (cName && rName && rName.includes(cName));
+    };
+    const docRecords = this.state.medicalRecords.filter(isDoctorRecord);
+    const recordsToDisplay = docRecords.length > 0 ? docRecords : this.state.medicalRecords;
+
     container.innerHTML = `
       <div class="content-card">
         <div class="content-card-header">
@@ -2327,7 +2738,7 @@ class VMediCareApp {
               </tr>
             </thead>
             <tbody>
-              ${this.state.medicalRecords.map(r => `
+              ${recordsToDisplay.map(r => `
                 <tr>
                   <td><span class="badge badge-primary">${r.patientId}</span></td>
                   <td><b>${r.patientName}</b></td>
@@ -2344,6 +2755,19 @@ class VMediCareApp {
   }
 
   renderDoctorPrescriptionTools(container) {
+    const isDoctorRx = (p) => {
+      if (!this.currentUser) return true;
+      const cId = (this.currentUser.id || '').toUpperCase();
+      const sId = (this.currentUser.staffId || '').toUpperCase();
+      const pDocId = (p.doctorId || '').toUpperCase();
+      const pStaffId = (p.staffId || '').toUpperCase();
+      const cName = (this.currentUser.name || '').toLowerCase();
+      const pName = (p.doctorName || '').toLowerCase();
+      return (pDocId && (pDocId === cId || pDocId === sId)) || (pStaffId && (pStaffId === sId || pStaffId === cId)) || (cName && pName && pName.includes(cName));
+    };
+    const docRx = this.state.prescriptions.filter(isDoctorRx);
+    const rxToDisplay = docRx.length > 0 ? docRx : this.state.prescriptions;
+
     container.innerHTML = `
       <div class="content-card">
         <div class="content-card-header">
@@ -2363,7 +2787,7 @@ class VMediCareApp {
               </tr>
             </thead>
             <tbody>
-              ${this.state.prescriptions.map(p => `
+              ${rxToDisplay.map(p => `
                 <tr>
                   <td><b>${p.id}</b></td>
                   <td>${p.patientName} (${p.patientId})</td>
@@ -2381,6 +2805,14 @@ class VMediCareApp {
   }
 
   renderDoctorLabTools(container) {
+    const isDoctorLab = (l) => {
+      if (!this.currentUser) return true;
+      const cName = (this.currentUser.name || '').toLowerCase();
+      const lName = (l.doctorName || '').toLowerCase();
+      return cName && lName && lName.includes(cName);
+    };
+    const docLabs = this.state.labTests.filter(isDoctorLab);
+    const labsToDisplay = docLabs.length > 0 ? docLabs : this.state.labTests;
     container.innerHTML = `
       <div class="content-card">
         <div class="content-card-header">
@@ -3206,20 +3638,59 @@ class VMediCareApp {
   // ==========================================================================
   // MODAL CONTROLLERS
   // ==========================================================================
-  openLoginModal(defaultRole = 'patient') {
+  openLoginModal(defaultRole = 'doctor') {
+    if (this.currentUser) {
+      this.enterDashboard();
+      return;
+    }
     this.closeAllModals();
     const modal = document.getElementById('login-modal');
     if (modal) {
+      const errBox = document.getElementById('staff-login-error');
+      if (errBox) {
+        errBox.style.display = 'none';
+        errBox.innerText = '';
+      }
+      const emailInput = document.getElementById('login-email');
+      const pwdInput = document.getElementById('login-password');
+      if (emailInput) emailInput.value = '';
+      if (pwdInput) pwdInput.value = '';
       modal.classList.add('active');
-      this.populateDemoCredentials(defaultRole);
     }
   }
 
-  populateDemoCredentials(role) {
-    const user = this.state.users.find(u => u.role === role);
-    if (user) {
-      document.getElementById('login-email').value = user.email;
-      document.getElementById('login-password').value = user.password;
+  populateDemoCredentials(roleKey) {
+    let email = '';
+    const pwd = 'password123';
+
+    if (roleKey === 'doctor' || roleKey === 'doctor1') {
+      email = 'doctor1@vmedicare.com';
+    } else if (roleKey === 'doctor2') {
+      email = 'doctor2@vmedicare.com';
+    } else if (roleKey === 'doctor3') {
+      email = 'doctor3@vmedicare.com';
+    } else if (roleKey === 'receptionist') {
+      email = 'receptionist@vmedicare.com';
+    } else if (roleKey === 'pharmacist') {
+      email = 'pharmacist@vmedicare.com';
+    } else if (roleKey === 'labtech') {
+      email = 'labtech@vmedicare.com';
+    } else if (roleKey === 'admin') {
+      email = 'admin@vmedicare.com';
+    } else {
+      const u = this.state.users.find(u => u.role === roleKey);
+      if (u) email = u.email;
+    }
+
+    const emailInput = document.getElementById('login-email');
+    const pwdInput = document.getElementById('login-password');
+    if (emailInput) emailInput.value = email;
+    if (pwdInput) pwdInput.value = pwd;
+
+    const errBox = document.getElementById('staff-login-error');
+    if (errBox) {
+      errBox.style.display = 'none';
+      errBox.innerText = '';
     }
   }
 

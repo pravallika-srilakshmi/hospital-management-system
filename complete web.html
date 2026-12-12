@@ -33,7 +33,7 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
 
-        <div class="nav-actions">
+        <div class="nav-actions" id="landing-nav-actions">
           <button class="btn btn-outline" onclick="app.openPatientLoginModal()">Patient Login</button>
           <button class="btn btn-outline" onclick="app.openRegisterModal()">Register</button>
           <button class="btn btn-ghost" style="color:var(--text-muted); font-size:0.85rem;"
@@ -333,7 +333,7 @@
             title="View Sent Transactional Emails">✉️ Email Logs</button>
           <button class="icon-btn" onclick="app.openSimulatedEmailModal()" title="Notifications">🔔<span
               id="dash-unread-badge" class="notification-badge-count">2</span></button>
-          <button class="btn btn-outline-primary btn-sm" onclick="app.logout()">Home Page</button>
+          <button class="btn btn-outline-primary btn-sm" onclick="app.goToHome()">Home Page</button>
         </div>
       </header>
       <main class="dash-content">
@@ -449,11 +449,17 @@
         <button class="modal-close-btn" onclick="app.closeAllModals()">✕</button>
       </div>
       <div class="modal-body">
+        <div id="staff-login-error" class="auth-alert-box danger" style="display:none;"></div>
+
         <div class="demo-role-selector">
-          <p>⚡ 1-Click Staff Demo Login:</p>
+          <p>⚡ Quick Staff Demo Credentials:</p>
           <div class="demo-pills">
-            <button type="button" class="demo-pill" onclick="app.populateDemoCredentials('doctor')">👨‍⚕️
-              Doctor</button>
+            <button type="button" class="demo-pill" onclick="app.populateDemoCredentials('doctor1')">👨‍⚕️
+              Doctor 1</button>
+            <button type="button" class="demo-pill" onclick="app.populateDemoCredentials('doctor2')">👨‍⚕️
+              Doctor 2</button>
+            <button type="button" class="demo-pill" onclick="app.populateDemoCredentials('doctor3')">👩‍⚕️
+              Doctor 3</button>
             <button type="button" class="demo-pill" onclick="app.populateDemoCredentials('receptionist')">🏨
               Receptionist</button>
             <button type="button" class="demo-pill" onclick="app.populateDemoCredentials('pharmacist')">💊
@@ -464,16 +470,17 @@
           </div>
         </div>
 
-        <form
-          onsubmit="event.preventDefault(); app.loginUser(document.getElementById('login-email').value, document.getElementById('login-password').value);">
+        <form id="staff-login-form" novalidate onsubmit="event.preventDefault(); app.handleStaffLoginSubmit(this);">
           <div class="form-group">
             <label class="form-label">Staff Email Address</label>
-            <input type="email" id="login-email" class="form-control" required placeholder="doctor@vmedicare.com">
+            <input type="text" id="login-email" name="email" class="form-control" placeholder="doctor1@vmedicare.com"
+              autocomplete="username">
           </div>
 
           <div class="form-group">
             <label class="form-label">Password</label>
-            <input type="password" id="login-password" class="form-control" required placeholder="••••••••">
+            <input type="password" id="login-password" name="password" class="form-control" placeholder="••••••••"
+              autocomplete="current-password">
           </div>
 
           <div
@@ -483,7 +490,7 @@
               onclick="alert('Password reset instructions sent to staff administrator.')">Forgot Password?</a>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+          <button type="submit" id="staff-sign-in-btn" class="btn btn-primary btn-lg" style="width:100%;">
             Staff Sign In
           </button>
         </form>
